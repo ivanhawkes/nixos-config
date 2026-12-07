@@ -5,7 +5,7 @@
   ...
 }:
 let
-  ports = "80,443,8080";
+  ports = "80,443,8080,1313";
   rule = "-p tcp -m multiport --dports ${ports} -j nixos-fw-accept";
   open = pkgs.writeShellApplication {
     name = "development-ports-open";
@@ -47,7 +47,7 @@ in
   # No wantedBy: ports start closed after boot. Restart with the firewall if
   # the service was manually opened, so its reported state stays accurate.
   systemd.services.development-ports = {
-    description = "Temporary development access on TCP 80, 443 and 8080";
+    description = "Temporary development access on TCP 80, 443, 8080 and 1313";
     requires = [ "firewall.service" ];
     after = [ "firewall.service" ];
     partOf = [ "firewall.service" ];

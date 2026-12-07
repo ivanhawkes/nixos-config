@@ -25,7 +25,32 @@
     enable = true;
     memoryPercent = 50;
   };
+  
+  # Support the Windows drives.
   boot.supportedFilesystems = [ "ntfs" ];
+
+  # Windows 11.
+  fileSystems."/mnt/windows" = {
+    device = "/dev/disk/by-uuid/80841A4F841A47D4";
+    fsType = "ntfs3"; # or "ntfs-3g" if using ntfs3g
+    options = [
+      "nofail"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
+
+  # Games.
+  fileSystems."/mnt/games" = {
+    device = "/dev/disk/by-uuid/1BFE1B4F740DEBBC";
+    fsType = "ntfs3"; # or "ntfs-3g" if using ntfs3g
+    options = [
+      "nofail"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
+
   # Lock the DRM device for Wayland compositors.
   environment.variables.WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:0c:00.0-card";
 
