@@ -40,6 +40,8 @@
       # Default editor for git commit messages and friends.
       EDITOR = "nano";
 
+      # Hugging Face cache for downloaded models and datasets.
+      HF_HOME = "$HOME/models";
     };
 
     # ── Fast logins ─────────────────────────────────────────
