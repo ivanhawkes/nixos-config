@@ -5,7 +5,7 @@
   ...
 }:
 let
-  ports = "80,443,8080,1313";
+  ports = "80,443,8080,1313,9931";
   rule = "-p tcp -m multiport --dports ${ports} -j nixos-fw-accept";
   open = pkgs.writeShellApplication {
     name = "development-ports-open";
