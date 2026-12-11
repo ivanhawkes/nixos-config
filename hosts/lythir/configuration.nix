@@ -19,7 +19,10 @@
   nix.settings = {
     max-jobs = 2;
     cores = 12;
+    substituters = [ "https://cache.nixos-cuda.org" ];
+    trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
   };
+
   systemd.services.nix-daemon.serviceConfig.OOMScoreAdjust = 500;
   zramSwap = {
     enable = true;
