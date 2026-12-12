@@ -9,7 +9,7 @@
 {
   env.GREET = "Pi Agent Configuration Workspace";
 
-  packages = with pkgs;[
+  packages = with pkgs; [
     git
     git-lfs
     nodejs_latest

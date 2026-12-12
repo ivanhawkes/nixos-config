@@ -28,7 +28,7 @@
     enable = true;
     memoryPercent = 50;
   };
-  
+
   # Support the Windows drives.
   boot.supportedFilesystems = [ "ntfs" ];
 

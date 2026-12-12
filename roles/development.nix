@@ -16,7 +16,7 @@
     lazygit
 
     # Claude Code - using overlays
-#    claude-code
+    #    claude-code
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
 
     # Claude Code requires bubblewrap and socat for sandboxing.
@@ -41,7 +41,7 @@
     tree
     jq
     yq-go
-  
+
     # Record the terminal and produce video from it.
     asciinema
     asciinema-agg
