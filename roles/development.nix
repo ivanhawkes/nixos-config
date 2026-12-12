@@ -6,6 +6,13 @@
   # extension's debugger); nix-ld gives them a loader and the common libraries they link.
   programs.nix-ld.enable = true;
 
+  # Profiling and debugging one's own processes: perf may sample them, kernel time included (the
+  # default refuses an ordinary user), and gdb may attach to a running one, not only to its children.
+  boot.kernel.sysctl = {
+    "kernel.perf_event_paranoid" = 1;
+    "kernel.yama.ptrace_scope" = 0;
+  };
+
   environment.systemPackages = with pkgs; [
     # Git and GitHub CLI for version control and repository management.
     git
