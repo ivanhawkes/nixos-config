@@ -13,8 +13,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Required by Codex.
+    # Provides Claude Code.
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "worktrunk/flake-utils";
+    };
 
     codex-desktop-linux = {
       url = "github:ilysenko/codex-desktop-linux";

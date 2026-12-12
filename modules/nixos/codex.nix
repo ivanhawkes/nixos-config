@@ -4,11 +4,7 @@
   imports = [ inputs.codex-desktop-linux.nixosModules.default ];
 
   environment.systemPackages = [
-    (inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex.overrideAttrs (_: {
-      # Preserve lythir's rustc stack workaround; the unmodified derivation
-      # also has a recorded SIGSEGV building codex-app-server-transport.
-      RUST_MIN_STACK = "134217728";
-    }))
+    inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.codexDesktopLinux.enable = true;

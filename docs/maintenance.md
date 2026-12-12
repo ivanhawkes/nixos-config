@@ -74,14 +74,14 @@ if it needs a display override later.
 
 ## Codex
 
-`roles/development.nix` selects `modules/nixos/codex.nix`: the CLI comes from the
-pinned `numtide/llm-agents.nix`, and the desktop from
+`roles/development.nix` selects `modules/nixos/codex.nix`: the CLI comes from
+[sadjow/codex-cli-nix](https://github.com/sadjow/codex-cli-nix), which repackages
+OpenAI's prebuilt release binaries and checks for new versions hourly, and the desktop from
 [ilysenko/codex-desktop-linux](https://github.com/ilysenko/codex-desktop-linux).
-The desktop retains its version-matched bundled app-server. The standalone CLI
-keeps the build-time `RUST_MIN_STACK=134217728` workaround for the previously
-observed rustc failure. `CODEX_OZONE_PLATFORM=auto` lets the pinned launcher choose
-Wayland when available. Update the desktop pin with
-`nix flake update codex-desktop-linux`, then build both hosts.
+The desktop retains its version-matched bundled app-server.
+`CODEX_OZONE_PLATFORM=auto` lets the pinned launcher choose Wayland when available.
+Update the pins with `nix flake update codex-cli-nix codex-desktop-linux`, then
+build both hosts.
 
 ## TMOG and local toolchains
 
