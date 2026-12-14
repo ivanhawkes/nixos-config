@@ -72,6 +72,31 @@ Lythir's monitor EDID and 1.25 scaling live in `hosts/lythir/home.nix`. Shared N
 configuration contains no monitor-specific output rule; add a Socks home module
 if it needs a display override later.
 
+## KiCad 3D viewer crash
+
+Found on 2026-12-14 with KiCad 10.0.8: opening the 3D viewer, or exporting STEP,
+on a board using the stock `SW_SPST_TL3342` model crashed KiCad. It is not a Wayland,
+OpenGL or NVIDIA fault: `kicad-cli` crashes the same way without a display. The
+segfault is in `Extrema_ExtCC::Perform` in OpenCASCADE 7.6.2, the version nixpkgs
+pins for KiCad, while it reads the STEP file. The same version works when built with
+GCC 15.3 and crashes when built with GCC 16.2. The underlying defect was not traced,
+and no nixpkgs report was found.
+
+`roles/creative.nix` builds that library with GCC 15 and puts it on the KiCad
+wrapper's `LD_LIBRARY_PATH`. The library compiles locally when its inputs change
+(about 8 minutes on Lythir); KiCad itself is not rebuilt.
+
+After a nixpkgs update, test the unmodified package on an affected board. If this
+exits cleanly instead of dumping core, remove the workaround:
+
+```sh
+nix shell --inputs-from . nixpkgs#kicad -c kicad-cli pcb export step \
+  --subst-models -f -o /tmp/test.step ~/projects/maker/keyboard/pcb/left/left.kicad_pcb
+```
+
+For other KiCad crashes, `coredumpctl info` shows the stack: `libTK*` frames mean
+OpenCASCADE and a 3D model, not graphics.
+
 ## Codex
 
 `roles/development.nix` selects `modules/nixos/codex.nix`: the CLI comes from
