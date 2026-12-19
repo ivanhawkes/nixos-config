@@ -19,6 +19,7 @@
     wl-clipboard
     nautilus
     google-chrome
+    remmina
     sound-theme-freedesktop
   ];
   environment.pathsToLink = [ "/share/sounds" ];
