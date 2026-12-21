@@ -1,0 +1,55 @@
+diff --git a/src/server/event.rs b/src/server/event.rs
+index acf51d9..39d9a33 100644
+--- a/src/server/event.rs
++++ b/src/server/event.rs
+@@ -302,8 +302,14 @@ impl SurfaceEvents {
+             let window = *window;
+             let x = (pending.x.max(0) as f64 * scale_factor.0) as i32 + window_data.output_offset.x;
+             let y = (pending.y.max(0) as f64 * scale_factor.0) as i32 + window_data.output_offset.y;
++            // Popups round up so GTK never gets 1px less than it asked for (it then scrolls).
++            let is_popup = matches!(role, SurfaceRole::Popup(_));
++            let to_x = |v: i32| {
++                let v = v as f64 * scale_factor.0;
++                if is_popup { v.ceil() } else { v }
++            };
+             let width = if pending.width > 0 {
+-                (pending.width as f64 * scale_factor.0) as u16
++                to_x(pending.width) as u16
+             } else {
+                 window_data.attrs.dims.width
+             };
+@@ -319,7 +325,7 @@ impl SurfaceEvents {
+                         }
+                     }
+                 }
+-                (logical_height as f64 * scale_factor.0) as u16
++                to_x(logical_height) as u16
+             } else {
+                 window_data.attrs.dims.height
+             };
+diff --git a/src/server/mod.rs b/src/server/mod.rs
+index a436331..e345c85 100644
+--- a/src/server/mod.rs
++++ b/src/server/mod.rs
+@@ -1126,8 +1126,8 @@ impl<S: X11Selection + 'static> InnerServerState<S> {
+                     ((event.y() as i32 - win.output_offset.y) as f64 / scale_factor.0) as i32,
+                 );
+                 popup.positioner.set_size(
+-                    1.max((event.width() as f64 / scale_factor.0) as i32),
+-                    1.max((event.height() as f64 / scale_factor.0) as i32),
++                    1.max((event.width() as f64 / scale_factor.0).ceil() as i32),
++                    1.max((event.height() as f64 / scale_factor.0).ceil() as i32),
+                 );
+                 popup.popup.reposition(&popup.positioner, 0);
+             }
+@@ -1622,8 +1622,8 @@ impl<S: X11Selection + 'static> InnerServerState<S> {
+ 
+         let positioner = self.xdg_wm_base.create_positioner(&self.qh, ());
+         positioner.set_size(
+-            1.max((window.attrs.dims.width as f64 / initial_scale) as i32),
+-            1.max((window.attrs.dims.height as f64 / initial_scale) as i32),
++            1.max((window.attrs.dims.width as f64 / initial_scale).ceil() as i32),
++            1.max((window.attrs.dims.height as f64 / initial_scale).ceil() as i32),
+         );
+         let x = ((window.attrs.dims.x - parent_dims.x) as f64 / initial_scale) as i32;
+         let y = ((window.attrs.dims.y - parent_dims.y) as f64 / initial_scale) as i32;
