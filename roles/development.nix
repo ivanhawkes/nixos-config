@@ -22,9 +22,8 @@
     # LazyGit for an enhanced Git experience on the command line.
     lazygit
 
-    # Claude Code - using overlays
-    #    claude-code
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
+    # Claude Code from sadjow/claude-code-nix, which tracks upstream releases faster than nixpkgs.
+    inputs.claude-code-nix.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
 
     # Claude Code requires bubblewrap and socat for sandboxing.
     bubblewrap

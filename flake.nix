@@ -14,7 +14,10 @@
     };
 
     # Provides Claude Code.
-    llm-agents.url = "github:numtide/llm-agents.nix";
+    claude-code-nix = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     codex-cli-nix = {
       url = "github:sadjow/codex-cli-nix";
