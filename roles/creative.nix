@@ -17,4 +17,18 @@ in
     freecad
     kicad
   ];
+
+  # World Machine ships only as an AppImage, which expects these libraries from the host.
+  # binfmt runs any AppImage directly through this wrapper.
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+    package = pkgs.appimage-run.override {
+      extraPkgs = pkgs: [
+        pkgs.readline
+        pkgs.zstd
+        pkgs.libxcb-cursor
+      ];
+    };
+  };
 }
