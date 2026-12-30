@@ -3,10 +3,8 @@
     samba
     cifs-utils
   ];
-  services.gvfs = {
-    enable = true;
-    package = pkgs.gvfs;
-  };
+  # Keep the default package: plain pkgs.gvfs cannot save passwords to the keyring.
+  services.gvfs.enable = true;
   # NetBIOS discovery only; file sharing and winbind remain disabled.
   services.samba = {
     enable = true;
