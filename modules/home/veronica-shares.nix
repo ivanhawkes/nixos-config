@@ -32,8 +32,9 @@
     }
   );
 
-  # These dangle until the data share is mounted.
+  # These dangle until their share is mounted.
   # shortcut: assumes uid 1000, change if the account's uid ever differs.
   home.file.data.source = config.lib.file.mkOutOfStoreSymlink "/run/user/1000/gvfs/smb-share:server=veronica,share=data";
   home.file.media.source = config.lib.file.mkOutOfStoreSymlink "/run/user/1000/gvfs/smb-share:server=veronica,share=data/media";
+  home.file.shared.source = config.lib.file.mkOutOfStoreSymlink "/run/user/1000/gvfs/smb-share:server=veronica,share=ivan";
 }

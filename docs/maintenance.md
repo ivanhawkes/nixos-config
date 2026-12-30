@@ -76,10 +76,11 @@ if it needs a display override later.
 
 `modules/home/veronica-shares.nix` mounts `smb://veronica/data` and
 `smb://veronica/ivan` through GVfs at graphical login. It links `~/data` to the
-data share and `~/media` to its `media` folder. The password comes from the login
-keyring: open each share once in Nautilus and choose **Remember forever**. Each
-mount is tried five times; after connecting to the home network later, start them
-by hand:
+data share, `~/media` to its `media` folder, and `~/shared` to the ivan share,
+the files common to every machine (`smb://veronica/homes` opens the same folder).
+The password comes from the login keyring: open each share once in Nautilus and
+choose **Remember forever**. Each mount is tried five times; after connecting to
+the home network later, start them by hand:
 
 ```sh
 systemctl --user restart veronica-data veronica-ivan
