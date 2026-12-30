@@ -8,6 +8,7 @@
   imports = [
     ../../../modules/home/starship.nix
     ../../../modules/home/fast-fetch.nix
+    ../../../modules/home/tmux.nix
     ./shell.nix
   ];
 
