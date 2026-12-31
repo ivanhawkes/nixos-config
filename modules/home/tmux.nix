@@ -24,6 +24,10 @@
       set -g window-status-current-format " #I:#W#F "
       set -g window-status-current-style "fg=#1e1e2e,bg=#89b4fa,bold"
 
+      # The bar starts hidden; Ctrl-b b shows or hides it.
+      set -g status off
+      bind b set status
+
       set -g pane-border-style "fg=#313244"
       set -g pane-active-border-style "fg=#cba6f7"
       set -g message-style "fg=#cdd6f4,bg=#313244"
