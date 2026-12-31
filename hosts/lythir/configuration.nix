@@ -53,6 +53,12 @@
   # Lock the DRM device for Wayland compositors.
   environment.variables.WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:0c:00.0-card";
 
+  # 128 samples at 48 kHz, about 2.7 ms. JACK clients request it too, so another app's larger request cannot win.
+  services.pipewire.extraConfig = {
+    pipewire."10-low-latency"."context.properties"."default.clock.quantum" = 128;
+    jack."10-low-latency"."jack.properties"."node.latency" = "128/48000";
+  };
+
   # Enable LACT and its systemd daemon service
   services.lact.enable = true;
 
