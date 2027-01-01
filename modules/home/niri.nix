@@ -23,7 +23,7 @@
       workspace "3"
 
       layout {
-          gaps 12
+          gaps 8
           focus-ring { off; }
 
           // ── Remove the Hard Border ──
@@ -34,7 +34,7 @@
           // ── Dense, Tighter Light-Blue Glow ──
           shadow {
               on
-              softness 12   // Halved from 24 to keep the halo tight and clean
+              softness 8   // Halved from 24 to keep the halo tight and clean
               spread 3      // Slightly reduced to prevent over-stretching
               offset x=0 y=0
               color "rgba(137, 180, 250, 0.95)" // Opacity bumped from 0.6 to 0.95 for a dense, vibrant look
@@ -56,10 +56,10 @@
           }
 
           struts {
-              left 12
-              right 12
-              top 12
-              bottom 12
+              left 8
+              right 8
+              top 6
+              bottom 6
           }
       }
 
@@ -83,7 +83,7 @@
 
       // ── Application Keybindings ────────────────────────────
       binds {
-          Mod+T      { spawn "sh" "-c" "alacritty & niri msg action set-column-width 50%"; }
+          Mod+T      { spawn "alacritty"; }
           Mod+B      { spawn "google-chrome"; }
           Mod+E      { spawn "nautilus" "-w"; }
 
@@ -96,6 +96,9 @@
 
           // Mod + F9: Saves the last 30 seconds of high-FPS replay buffer instantly to your storage
           Mod+F9  { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "replay-save"; }
+
+          // Mod + Shift + F9: Starts or stops the replay buffer (Mod + F9 only saves while it is running)
+          Mod+Shift+F9 { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "replay-toggle"; }
 
           Mod+L allow-inhibiting=false { spawn "noctalia" "msg" "session" "lock"; }
 
@@ -145,7 +148,7 @@
 
       // ── Global Window Rules (Rounded Corners & Effects) ─────
       window-rule {
-          geometry-corner-radius 12
+          geometry-corner-radius 8
           clip-to-geometry true
           draw-border-with-background false
 
@@ -162,7 +165,7 @@
         min-width 100
 
         // At 50%, it stays split. When manually enlarged via Mod+R/Mod+F, global "on-overflow" will center it.
-        default-column-width { proportion 0.5; }
+        default-column-width { proportion 1.0; }
     }
 
     // Browser (Chrome & VS Code) Target Assignments.
@@ -171,14 +174,14 @@
         match app-id=r#"^com\.vscode\.code$"#
         open-on-workspace "2"
         open-maximized true
-        default-column-width { proportion 0.5; }
+        default-column-width { proportion 1.0; }
     }
 
     window-rule {
         match app-id=r#"^google-chrome$"#
         open-on-workspace "2"
         open-maximized true
-        default-column-width { proportion 0.5; }
+        default-column-width { proportion 1.0; }
     }
 
       // File explorer (Nautilus)
@@ -188,7 +191,7 @@
 
           // Fixed 1024 logical pixel constraint prevents Nautilus from dropping
           // beneath half-screen width on your 1440p monitor (2048 / 2 = 1024).
-          min-width 1024
+          // min-width 1024
           default-column-width { proportion 0.5; }
       }
 
