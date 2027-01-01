@@ -5,14 +5,16 @@
   programs.noctalia = {
     enable = true;
     settings = {
-      # Bypasses the .setup-complete marker file check on startup.
-      setup_wizard_enabled = false;
+      shell = {
+        # Bypasses the .setup-complete marker file check on startup.
+        setup_wizard_enabled = false;
 
-      # Sets the primary font family for all shell UI text.
-      # These can also be overridden in individual settings blocks for each widget.
-      font_family = "JetBrainsMono Nerd Font";
-      font_scale = 1.25; # Multiplies text size independently of the icon (0.2–2.5)
-      font_weight = 700; # CSS weight style (100–1000)
+        # Sets the primary font family for all shell UI text.
+        font_family = "JetBrainsMono Nerd Font";
+      };
+
+      # Multiplies all shell text size independently of icons and spacing.
+      accessibility.font_scale = 1.0;
 
       # The unified Catppuccin Mocha Desktop Palette. Noctalia 5.x ships a
       # built-in Catppuccin palette (Mocha), so we select it instead of
@@ -30,6 +32,9 @@
       # it silently produced an empty bar.)
       bar.default = {
         position = "top";
+        thickness = 40; # Bar height in logical pixels (default 34)
+        scale = 1.25; # Scales the icons and text inside the bar (default 1.0)
+        font_weight = 700; # CSS weight for bar text (100–1000)
         start = [
           "control-center"
           "workspaces" # numeric labels are the default (label_source = "id")
@@ -53,7 +58,8 @@
         enabled = [ "noctalia/screen_recorder" ];
       };
 
-      "plugins.screen_recorder" = {
+      plugin_settings."noctalia/screen_recorder" = {
+        video_source = "focused"; # Record the focused monitor; "portal" asks every time
         audio_source = "default_output";
         audio_codec = "opus";
         replay_enabled = true;

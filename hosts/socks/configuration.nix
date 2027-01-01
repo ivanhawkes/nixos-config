@@ -12,6 +12,11 @@
     ../../modules/nixos/brother-hl-l8260-cdw.nix
   ];
   networking.hostName = "socks";
+  # Noctalia's screen recorder plugin needs both; slurp picks capture regions.
+  programs.gpu-screen-recorder.enable = true;
+  environment.systemPackages = [ pkgs.slurp ];
+  # VA-API driver for the Intel iGPU; without it there is no hardware video encoding.
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   # Keep laptop power controls independently of the removed GNOME session.
   services.power-profiles-daemon.enable = true;
   # The BIOS, not the OS, times out the keyboard backlight (15 s by default,
